@@ -17,212 +17,80 @@
 
   <!-- ── ONBOARDING ── -->
   <div class="screen active" id="screen-onboard">
-    <div class="ob-logo">🏎️</div>
+    <span class="ob-logo">🏎️</span>
     <div class="ob-title">MY CAR WORLD</div>
-    <div class="ob-brand">Real Cars · Real Specs · Real Careers</div>
+    <div class="ob-sub" style="margin-bottom:16px">Real supercars. Tap every part. Learn every name.</div>
     <div class="ob-cars">
-      <span class="ob-car-pill">🐂 Lamborghini</span>
-      <span class="ob-car-pill">🐎 Ferrari</span>
-      <span class="ob-car-pill">🔶 McLaren</span>
-      <span class="ob-car-pill">🏁 Corvette</span>
+      <span class="ob-pill">🐂 Lamborghini</span>
+      <span class="ob-pill">🐎 Ferrari</span>
+      <span class="ob-pill">🔶 McLaren</span>
+      <span class="ob-pill">🏁 Corvette</span>
     </div>
-    <div class="ob-sub">Explore real supercars.<br>Learn how they work.<br>Find your place in the automotive world.</div>
-    <button class="btn btn-gold" style="width:100%;max-width:260px;font-size:16px" onclick="startApp()">
-      Let's go →
+    <div class="ob-sub">Tap the glowing dots on the car.<br>Discover every part, inside and out.</div>
+    <button class="btn btn-gold" style="width:100%;max-width:260px;margin-top:8px" onclick="startApp()">
+      Start exploring →
     </button>
   </div>
 
-  <!-- ── CARS SCREEN ── -->
-  <div class="screen" id="screen-cars">
-    <div class="topbar">
-      <div>
-        <div class="topbar-brand">MY CAR WORLD</div>
-        <div class="topbar-sub" id="cars-sub">Tap any car to explore</div>
-      </div>
-      <div class="topbar-right">
-        <div class="icon-btn gold star-count">★ 0</div>
-        <div class="icon-btn" onclick="openParent()">👤</div>
-      </div>
-    </div>
-    <div class="phase-bar">
-      <span class="phase-txt">PHASE 1 · LOOK</span>
-      <div class="phase-track">
-        <div class="phase-seg cur"></div>
-        <div class="phase-seg"></div>
-        <div class="phase-seg"></div>
-        <div class="phase-seg"></div>
-      </div>
-    </div>
-
-    <div class="phase-up" id="phase-up-cars">
-      <div class="pu-text">
-        <div class="pu-title">Ready for more detail?</div>
-        <div class="pu-sub">You've explored enough to go deeper.</div>
-      </div>
-      <button class="btn btn-gold" style="padding:8px 14px;font-size:13px;flex-shrink:0" onclick="advancePhase()">Level up →</button>
-    </div>
-
-    <div class="scroll">
-      <div class="brand-filter" id="brand-filter"></div>
-      <div id="cars-list"></div>
+  <!-- ── CAR SELECT ── -->
+  <div class="screen" id="screen-select">
+    <div class="select-scroll">
+      <div class="select-title">Pick a car</div>
+      <div class="select-sub">Tap any car to start exploring its parts.</div>
+      <div id="car-cards"></div>
     </div>
   </div>
 
-  <!-- ── JOBS SCREEN ── -->
-  <div class="screen" id="screen-jobs">
-    <div class="topbar">
-      <div>
-        <div class="topbar-brand">CAREERS</div>
-        <div class="topbar-sub">Real jobs. Real examples.</div>
-      </div>
-      <div class="topbar-right">
-        <div class="icon-btn gold star-count">★ 0</div>
-      </div>
-    </div>
-    <div class="scroll">
-      <div class="sec-hdr">
-        <span class="sec-title">Tap a job to explore</span>
-      </div>
-      <div id="jobs-list"></div>
-    </div>
-  </div>
+  <!-- ── EXPLORER ── -->
+  <div class="screen" id="screen-explore">
 
-  <!-- ── CHALLENGES SCREEN ── -->
-  <div class="screen" id="screen-challenge">
-    <div class="topbar">
-      <div>
-        <div class="topbar-brand">CHALLENGES</div>
-        <div class="topbar-sub" id="chal-score">0 / 8</div>
-      </div>
-      <div class="topbar-right">
-        <div class="icon-btn gold star-count">★ 0</div>
-      </div>
-    </div>
-    <div class="scroll">
-      <div class="sec-hdr">
-        <span class="sec-title">Think like an expert</span>
-      </div>
-      <div id="chal-area"></div>
-    </div>
-  </div>
-
-  <!-- ── ROUTINE SCREEN ── -->
-  <div class="screen" id="screen-routine">
-    <div class="topbar">
-      <div>
-        <div class="topbar-brand">MY ROUTINE</div>
-        <div class="topbar-sub">Same steps, every day</div>
-      </div>
-    </div>
-    <div class="scroll">
-      <div class="sec-hdr">
-        <span class="sec-title">Today</span>
-      </div>
-      <div id="routine-list"></div>
-      <div class="info-card">
-        <p>Doing one routine every day — even just the Car of the Day — builds real automotive knowledge over time.</p>
-        <p>No rush. No pressure. Just one step at a time.</p>
-      </div>
+    <!-- full screen photo + hotspots -->
+    <div class="photo-container" id="photo-container">
+      <img class="explore-photo" id="explore-photo" src="" alt="" />
+      <div id="hotspots-container"></div>
     </div>
 
-    <!-- Routine step panel -->
-    <div class="panel-overlay" id="routine-panel">
-      <div class="topbar">
-        <button class="icon-btn" onclick="closeRoutinePanel()">‹ Back</button>
-        <div class="topbar-brand" id="routine-panel-title" style="font-size:16px"></div>
-      </div>
-      <div class="scroll" style="padding-bottom:20px">
-        <div id="routine-panel-body"></div>
-      </div>
+    <!-- top bar -->
+    <div class="explore-topbar">
+      <button class="back-btn" onclick="showScreen('select'); renderSelectScreen();" aria-label="Back to car list">‹</button>
+      <div class="explore-car-name" id="explore-car-name"></div>
     </div>
-  </div>
 
-  <!-- ── BOTTOM NAV ── -->
-  <nav class="bottom-nav">
-    <button class="nav-item active" data-tab="cars" onclick="setTab('cars')">
-      <span class="nav-icon">🏎️</span>
-      <span class="nav-label">CARS</span>
-    </button>
-    <button class="nav-item" data-tab="jobs" onclick="setTab('jobs')">
-      <span class="nav-icon">💼</span>
-      <span class="nav-label">JOBS</span>
-    </button>
-    <button class="nav-item" data-tab="challenge" onclick="setTab('challenge')">
-      <span class="nav-icon">🧩</span>
-      <span class="nav-label">CHALLENGES</span>
-    </button>
-    <button class="nav-item" data-tab="routine" onclick="setTab('routine')">
-      <span class="nav-icon">📋</span>
-      <span class="nav-label">ROUTINE</span>
-    </button>
-  </nav>
+    <!-- progress dots bar -->
+    <div class="progress-dots-bar" id="progress-dots-bar"></div>
 
-  <!-- ── PARENT DASHBOARD ── -->
-  <div class="parent-overlay" id="parent-overlay">
-    <div class="topbar">
-      <button class="icon-btn" onclick="closeParent()">‹ Back</button>
-      <div>
-        <div class="topbar-brand" style="font-size:16px">PARENT DASHBOARD</div>
-        <div class="topbar-sub">Progress & settings</div>
-      </div>
+    <!-- exterior / interior toggle -->
+    <div class="view-toggle">
+      <button class="toggle-btn active" data-view="exterior" onclick="switchView('exterior')">Outside</button>
+      <button class="toggle-btn" data-view="interior" onclick="switchView('interior')">Inside</button>
     </div>
-    <div class="scroll" style="padding-top:12px">
 
-      <div class="sec-hdr" style="padding-top:0"><span class="sec-title">Progress</span></div>
-      <div class="stat-grid">
-        <div class="stat-card">
-          <div class="stat-num" id="p-stars">0</div>
-          <div class="stat-label">Stars earned</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-num" id="p-phase">Phase 1</div>
-          <div class="stat-label">Current phase</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-num" id="p-cars">0 / 8</div>
-          <div class="stat-label">Cars explored</div>
-          <div class="pbar-track"><div class="pbar-fill" id="p-cars-bar" style="width:0%"></div></div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-num" id="p-jobs">0 / 6</div>
-          <div class="stat-label">Jobs viewed</div>
-          <div class="pbar-track"><div class="pbar-fill" id="p-jobs-bar" style="width:0%"></div></div>
-        </div>
-      </div>
-      <div style="padding:0 12px;margin-bottom:12px">
-        <div class="stat-card">
-          <div class="stat-num" id="p-score">0 correct</div>
-          <div class="stat-label">Challenge questions answered correctly</div>
-        </div>
-      </div>
+    <!-- tap hint -->
+    <div class="tap-hint" id="tap-hint">Tap the glowing dots to discover parts</div>
 
-      <div class="divider"></div>
-      <div class="sec-hdr"><span class="sec-title">Phase control</span></div>
-      <div class="info-card">
-        <p>Phases control how much text and detail is shown. Start at Phase 1. Move forward when the teenager feels comfortable with the current level.</p>
-        <div style="display:flex;gap:8px;margin-top:14px">
-          <button class="btn btn-ghost" style="flex:1" onclick="parentPhase(-1)">← Simpler</button>
-          <button class="btn btn-gold" style="flex:1" onclick="parentPhase(1)">More detail →</button>
-        </div>
+    <!-- part info panel -->
+    <div class="part-panel" id="part-panel">
+      <div class="part-discovered-badge" id="discovered-badge" style="display:none">
+        ★ Found it!
       </div>
-
-      <div class="divider"></div>
-      <div class="sec-hdr"><span class="sec-title">Phase guide</span></div>
-      <div class="info-card">
-        <p><strong style="color:var(--accent)">Phase 1 — Look:</strong> One key fact per car. Best starting point. No pressure to read everything.</p>
-        <p><strong style="color:var(--accent)">Phase 2 — Learn:</strong> Bullet points. Real numbers. Move here when Phase 1 feels easy.</p>
-        <p><strong style="color:var(--accent)">Phase 3 — Understand:</strong> Full paragraphs explaining how things work and why.</p>
-        <p><strong style="color:var(--accent)">Phase 4 — Expert:</strong> Full specs + reasoning. Independent daily use is the goal.</p>
-      </div>
-
-      <div class="divider"></div>
-      <div style="padding:0 12px 20px">
-        <button class="btn btn-danger btn-full" onclick="resetAll()">Reset all progress</button>
-      </div>
+      <div class="part-name-label" id="part-name-label"></div>
+      <div class="part-desc" id="part-desc"></div>
     </div>
+
+    <!-- all done panel -->
+    <div class="all-done-panel" id="all-done-panel">
+      <div class="all-done-icon">⭐</div>
+      <div class="all-done-text">
+        <div class="all-done-title" id="all-done-title">You know the outside!</div>
+        <div class="all-done-sub" id="all-done-sub">Now flip inside and explore the cockpit.</div>
+      </div>
+      <button class="flip-now-btn" id="flip-btn" onclick="switchView('interior')">Go inside →</button>
+    </div>
+
   </div>
 
 </div>
+
 <script src="js/data.js"></script>
 <script src="js/app.js"></script>
 </body>
