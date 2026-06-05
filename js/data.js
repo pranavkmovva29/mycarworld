@@ -5,39 +5,36 @@ window.CARS = [
     model: 'Huracán',
     color: '#C8A800',
 
+    // Photo: 3/4 front-left angle, car fills bottom 55% of frame
+    // Car body runs roughly: left edge x=5%, right edge x=90%
+    // Car top y=42%, bottom y=92%, front-left corner closest
     exterior: {
       photo: 'https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=900&q=90&fit=crop',
       parts: [
-        { id: 'hood',       name: 'Hood',           x: 28, y: 38, desc: 'The cover over the engine at the front of the car.' },
-        { id: 'headlight',  name: 'Headlight',      x: 14, y: 44, desc: 'Lights up the road at night. Lamborghinis have sharp Y-shaped headlights.' },
-        { id: 'grille',     name: 'Front Grille',   x: 18, y: 55, desc: 'The opening that lets cool air into the engine.' },
-        { id: 'fender',     name: 'Front Fender',   x: 22, y: 52, desc: 'The curved panel above the front wheel.' },
-        { id: 'door',       name: 'Door',           x: 50, y: 48, desc: 'Lamborghini doors open upward like scissors. They are called scissor doors.' },
-        { id: 'sill',       name: 'Side Sill',      x: 48, y: 68, desc: 'The low panel running under the doors. Helps air flow smoothly under the car.' },
-        { id: 'wheel',      name: 'Wheel',          x: 23, y: 72, desc: 'The metal rim that holds the tire. Usually made from lightweight aluminum.' },
-        { id: 'tire',       name: 'Tire',           x: 17, y: 78, desc: 'Made of rubber. The only part of the car that touches the road.' },
-        { id: 'rear_wheel', name: 'Rear Wheel',     x: 76, y: 72, desc: 'The back wheel. On the Huracán, the engine sends power to all 4 wheels.' },
-        { id: 'spoiler',    name: 'Rear Spoiler',   x: 82, y: 38, desc: 'Pushes air down on the car at high speed. More grip. Faster corners.' },
-        { id: 'exhaust',    name: 'Exhaust',        x: 80, y: 65, desc: 'Where burnt gases leave the engine. Sports cars have large exhausts for a louder sound.' },
-        { id: 'mirror',     name: 'Wing Mirror',    x: 36, y: 42, desc: 'The mirror on the side of the car. The driver uses it to see behind them.' },
-        { id: 'rear_fender',name: 'Rear Fender',    x: 70, y: 50, desc: 'The wide curved panel above the rear wheel. Wider = more room for bigger tires.' },
-        { id: 'windshield', name: 'Windshield',     x: 44, y: 34, desc: 'The large glass at the front. Protects the driver from wind and rain.' }
+        { id: 'front_splitter', name: 'Front Splitter',  x: 28, y: 82, desc: 'The sharp black lip at the very bottom front. It cuts through air to push the car down onto the road.' },
+        { id: 'headlight',      name: 'Headlight',       x: 22, y: 68, desc: 'The sharp Y-shaped light. This is the Lamborghini signature look. Lights up the road at night.' },
+        { id: 'hood',           name: 'Hood',            x: 38, y: 55, desc: 'The flat panel over the front of the car. On the Huracán, the engine is in the middle — not under here.' },
+        { id: 'windshield',     name: 'Windshield',      x: 50, y: 47, desc: 'The large slanted glass. The driver looks through this. It is angled low to reduce wind resistance.' },
+        { id: 'door',           name: 'Door',            x: 62, y: 58, desc: 'The Huracán has scissor doors — they open upward like scissors, not outward like a normal car.' },
+        { id: 'rear_wheel',     name: 'Rear Wheel',      x: 80, y: 75, desc: 'The back wheel. Wider than the front wheel. More rubber on the road means more grip.' },
+        { id: 'front_wheel',    name: 'Front Wheel',     x: 18, y: 78, desc: 'Made from lightweight aluminum. The red brake caliper behind it is the part that stops the car.' },
+        { id: 'side_air_vent',  name: 'Side Air Vent',   x: 68, y: 63, desc: 'The opening behind the door. Sucks cold air into the engine to keep it cool at high speed.' },
+        { id: 'spoiler',        name: 'Rear Spoiler',    x: 85, y: 50, desc: 'The wing at the back. Pushes air upward, which pushes the car downward. More grip at high speed.' }
       ]
     },
 
+    // Interior: cockpit shot looking toward dashboard
     interior: {
       photo: 'https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?w=900&q=90&fit=crop',
       parts: [
-        { id: 'steering',   name: 'Steering Wheel', x: 38, y: 55, desc: 'The driver turns this to steer the car left and right.' },
-        { id: 'dashboard',  name: 'Dashboard',      x: 55, y: 45, desc: 'The panel in front of the driver. Shows speed, engine RPM, and warnings.' },
-        { id: 'speedo',     name: 'Speedometer',    x: 35, y: 42, desc: 'Shows how fast the car is going. The Huracán goes up to 202 mph.' },
-        { id: 'gear',       name: 'Gear Selector',  x: 52, y: 65, desc: 'Used to choose Park, Reverse, Neutral, or Drive.' },
-        { id: 'seat',       name: 'Seat',           x: 25, y: 65, desc: 'The driver\'s seat. Sports car seats are bucket-shaped to hold you in during fast corners.' },
-        { id: 'screen',     name: 'Center Screen',  x: 62, y: 52, desc: 'The touchscreen. Controls navigation, music, and car settings.' },
-        { id: 'vent',       name: 'Air Vent',       x: 48, y: 38, desc: 'Blows cool or warm air into the cabin. Keeps the driver comfortable.' },
-        { id: 'pedals',     name: 'Pedals',         x: 32, y: 80, desc: 'Three pedals on the floor. Gas pedal, brake pedal, and clutch pedal.' },
-        { id: 'seatbelt',   name: 'Seatbelt',       x: 18, y: 52, desc: 'Keeps the driver safe in a crash. Always worn. Even in a Lamborghini.' },
-        { id: 'door_int',   name: 'Door Panel',     x: 12, y: 60, desc: 'The inside of the door. Has the window button and door handle.' }
+        { id: 'steering',   name: 'Steering Wheel', x: 42, y: 58, desc: 'The driver turns this left and right to steer the car. The Huracán\'s wheel is flat at the bottom for more legroom.' },
+        { id: 'dashboard',  name: 'Dashboard',      x: 62, y: 42, desc: 'The panel in front. Shows the driver everything — speed, gear, engine temperature, and warnings.' },
+        { id: 'speedo',     name: 'Speedometer',    x: 38, y: 40, desc: 'The dial that shows how fast the car is going. Goes up to 220 mph.' },
+        { id: 'gear_shift', name: 'Gear Shifter',   x: 55, y: 68, desc: 'The lever or paddles that change the gear. Like a bicycle — different gears for different speeds.' },
+        { id: 'seat',       name: 'Racing Seat',    x: 22, y: 62, desc: 'The bucket-shaped seat. The sides are high to hold the driver in place during fast corners.' },
+        { id: 'center_screen', name: 'Screen',      x: 65, y: 55, desc: 'The touchscreen for navigation, music, and car settings.' },
+        { id: 'air_vent',   name: 'Air Vent',       x: 50, y: 36, desc: 'Blows cool or warm air into the cabin. Keeps the driver at a comfortable temperature.' },
+        { id: 'pedals',     name: 'Pedals',         x: 35, y: 82, desc: 'The foot controls on the floor. Right pedal = go faster. Middle pedal = slow down.' }
       ]
     }
   },
@@ -48,39 +45,33 @@ window.CARS = [
     model: 'SF90 Stradale',
     color: '#DC0000',
 
+    // Photo: 3/4 front angle, red Ferrari, car fills most of frame
     exterior: {
       photo: 'https://images.unsplash.com/photo-1592198084033-aade902d1aae?w=900&q=90&fit=crop',
       parts: [
-        { id: 'hood',       name: 'Hood',           x: 30, y: 40, desc: 'The cover over the engine. On the SF90 the engine is in the middle of the car, not here.' },
-        { id: 'headlight',  name: 'Headlight',      x: 15, y: 46, desc: 'Ferrari headlights are slim and sharp. The SF90 uses LED headlights.' },
-        { id: 'grille',     name: 'Front Grille',   x: 20, y: 58, desc: 'Large opening to cool the brakes and the electric motors at the front.' },
-        { id: 'door',       name: 'Door',           x: 48, y: 46, desc: 'Regular hinged door. Opens outward. Red is Ferrari\'s signature color.' },
-        { id: 'wheel',      name: 'Wheel',          x: 22, y: 72, desc: 'Carbon fiber wheels available. Extremely light. Saves weight for better performance.' },
-        { id: 'tire',       name: 'Tire',           x: 16, y: 78, desc: 'Wide Michelin Pilot Sport tires. Designed specifically for the SF90.' },
-        { id: 'rear_wheel', name: 'Rear Wheel',     x: 75, y: 72, desc: 'Rear wheel driven by the V8 engine and one electric motor together.' },
-        { id: 'spoiler',    name: 'Active Spoiler', x: 80, y: 36, desc: 'Moves automatically at speed. Rises for downforce. Lowers for top speed.' },
-        { id: 'exhaust',    name: 'Exhaust',        x: 78, y: 68, desc: 'Center-exit exhaust. Three pipes exit at the back center — a Ferrari signature.' },
-        { id: 'mirror',     name: 'Wing Mirror',    x: 35, y: 40, desc: 'Cameras replace mirrors on some Ferrari models. Reduces wind resistance.' },
-        { id: 'windshield', name: 'Windshield',     x: 44, y: 32, desc: 'Wrap-around windshield for wide driver visibility.' },
-        { id: 'diffuser',   name: 'Rear Diffuser',  x: 82, y: 72, desc: 'The shaped panel under the rear. Speeds up air under the car to create downforce.' },
-        { id: 'fender',     name: 'Front Fender',   x: 24, y: 50, desc: 'Smooth curved shape designed in a computer to reduce air drag.' },
-        { id: 'rear_fender',name: 'Rear Fender',    x: 70, y: 48, desc: 'Wide rear fenders to cover the large rear tires.' }
+        { id: 'headlight',   name: 'Headlight',      x: 18, y: 62, desc: 'Slim LED headlights. Ferrari uses a sharp, narrow design to make the front look aggressive.' },
+        { id: 'front_grille',name: 'Front Grille',   x: 25, y: 74, desc: 'The large black opening at the front. Pulls cold air in to cool the brakes and electric motors.' },
+        { id: 'hood',        name: 'Hood',           x: 40, y: 52, desc: 'The smooth cover at the front. Designed in a computer to cut through air with minimum drag.' },
+        { id: 'windshield',  name: 'Windshield',     x: 52, y: 40, desc: 'The wrap-around glass. Gives the driver a very wide view of the road ahead.' },
+        { id: 'door',        name: 'Door',           x: 60, y: 55, desc: 'The red door. Ferrari\'s signature color is called Rosso Corsa — Italian for Racing Red.' },
+        { id: 'front_wheel', name: 'Front Wheel',    x: 22, y: 78, desc: 'Carbon fiber wheels available on the SF90. Extremely light — saves weight for better acceleration.' },
+        { id: 'rear_wheel',  name: 'Rear Wheel',     x: 78, y: 76, desc: 'The rear wheels are driven by both the V8 engine and an electric motor working together.' },
+        { id: 'active_wing', name: 'Active Spoiler', x: 82, y: 42, desc: 'This wing moves on its own. At high speed it rises to push the car down. At low speed it lowers to reduce drag.' },
+        { id: 'side_mirror', name: 'Wing Mirror',    x: 38, y: 48, desc: 'The small mirror on the side. The driver uses it to see cars behind and beside them.' }
       ]
     },
 
     interior: {
       photo: 'https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=900&q=90&fit=crop',
       parts: [
-        { id: 'steering',   name: 'Steering Wheel', x: 40, y: 58, desc: 'Ferrari steering wheels have buttons for everything — lights, wipers, driving mode — so hands never leave the wheel.' },
-        { id: 'dashboard',  name: 'Dashboard',      x: 60, y: 42, desc: 'Almost entirely digital. All screens, no dials.' },
-        { id: 'speedo',     name: 'Digital Cluster', x: 38, y: 40, desc: 'A curved screen in front of the driver. Shows speed, gear, power from each motor.' },
-        { id: 'hud',        name: 'Heads-Up Display',x: 44, y: 28, desc: 'Projects speed and navigation onto the windshield so the driver never looks away from the road.' },
-        { id: 'gear',       name: 'Manettino Dial', x: 55, y: 60, desc: 'Ferrari\'s famous driving mode switch. Changes between Wet, Sport, Race, and more.' },
-        { id: 'seat',       name: 'Racing Seat',    x: 22, y: 62, desc: 'Carbon fiber shell seat. Extremely light and strong. Holds driver firm in corners.' },
-        { id: 'screen',     name: 'Passenger Screen',x: 70, y: 50, desc: 'A screen for the passenger showing car data, navigation, or entertainment.' },
-        { id: 'vent',       name: 'Air Vent',       x: 50, y: 36, desc: 'Integrated into the dashboard design. Almost invisible.' },
-        { id: 'seatbelt',   name: 'Seatbelt',       x: 16, y: 50, desc: 'Red seatbelts match Ferrari racing heritage. Same job as any car — keeps you safe.' },
-        { id: 'pedals',     name: 'Pedals',         x: 34, y: 82, desc: 'Aluminum pedals. Gas and brake only — the SF90 has an automatic gearbox.' }
+        { id: 'steering',    name: 'Steering Wheel',  x: 38, y: 55, desc: 'All the important controls are on this wheel — so the driver\'s hands never have to leave it.' },
+        { id: 'dig_cluster', name: 'Driver Screen',   x: 35, y: 38, desc: 'A curved screen showing speed, gear, and how much power each motor is making right now.' },
+        { id: 'hud',         name: 'Head-Up Display', x: 44, y: 25, desc: 'Displays speed and directions on the windshield itself. The driver never looks away from the road.' },
+        { id: 'manettino',   name: 'Drive Mode Dial', x: 58, y: 60, desc: 'Ferrari\'s famous dial. Turn it to change how the car behaves — from calm to full race mode.' },
+        { id: 'seat',        name: 'Carbon Seat',     x: 20, y: 60, desc: 'Made from carbon fiber. Very light and very stiff. Holds the driver firmly during fast cornering.' },
+        { id: 'pass_screen', name: 'Passenger Screen',x: 72, y: 48, desc: 'A screen on the passenger side. Shows the same car data or can display navigation.' },
+        { id: 'air_vent',    name: 'Air Vent',        x: 50, y: 34, desc: 'Built into the dashboard so neatly you almost can\'t see it. Ferrari design hides everything.' },
+        { id: 'pedals',      name: 'Pedals',          x: 32, y: 82, desc: 'Just two pedals — gas and brake. The gearbox changes gear automatically.' }
       ]
     }
   },
@@ -91,39 +82,33 @@ window.CARS = [
     model: '750S',
     color: '#FF6B00',
 
+    // Photo: 3/4 front-left angle moving, autumn background
     exterior: {
       photo: 'https://images.unsplash.com/photo-1580414057403-c5f451f30e1c?w=900&q=90&fit=crop',
       parts: [
-        { id: 'hood',       name: 'Front Clamshell',x: 25, y: 38, desc: 'The entire front of the McLaren opens as one piece — called a clamshell. Easy access to everything.' },
-        { id: 'headlight',  name: 'Headlight',      x: 13, y: 44, desc: 'McLaren headlights wrap around the corner of the car. Very wide for maximum visibility.' },
-        { id: 'air_intake', name: 'Air Intake',     x: 55, y: 35, desc: 'The large opening behind the door. Feeds cold air directly to the engine behind the driver.' },
-        { id: 'door',       name: 'Dihedral Door',  x: 45, y: 44, desc: 'McLaren doors open upward and outward. Called dihedral doors. Easy to get in and out in tight spaces.' },
-        { id: 'sill',       name: 'Side Sill',      x: 46, y: 68, desc: 'Aerodynamic shape that guides air from the front to the rear of the car.' },
-        { id: 'wheel',      name: 'Front Wheel',    x: 20, y: 72, desc: '20-inch forged aluminum wheels. Strong and light.' },
-        { id: 'tire',       name: 'Front Tire',     x: 14, y: 78, desc: 'Pirelli P Zero tires. The front tires are narrower than the rear — for steering precision.' },
-        { id: 'rear_wheel', name: 'Rear Wheel',     x: 76, y: 72, desc: 'Rear tires are wider than fronts. More rubber = more grip for the 740 horsepower.' },
-        { id: 'active_wing',name: 'Active Rear Wing',x: 80, y: 34, desc: 'Moves automatically 100 times per second. Adjusts angle for grip in corners and braking.' },
-        { id: 'exhaust',    name: 'Exhaust',        x: 82, y: 62, desc: 'Twin center exhausts. Titanium — extremely light and resistant to heat.' },
-        { id: 'diffuser',   name: 'Rear Diffuser',  x: 84, y: 72, desc: 'Large black panel under the rear. Generates downforce by accelerating airflow under the car.' },
-        { id: 'mirror',     name: 'Wing Mirror',    x: 33, y: 40, desc: 'Small and aerodynamic. Shaped to reduce wind noise and drag.' },
-        { id: 'windshield', name: 'Windshield',     x: 42, y: 30, desc: 'Wraps around the cockpit. Gives the driver a very wide field of view.' },
-        { id: 'mono_cell',  name: 'Carbon Chassis', x: 50, y: 55, desc: 'Underneath the body panels is a carbon fiber safety cell. Incredibly strong, extremely light.' }
+        { id: 'headlight',   name: 'Headlight',       x: 20, y: 62, desc: 'Wide wrap-around LED headlights. McLaren headlights are designed to look like eyes staring forward.' },
+        { id: 'front_splitter',name:'Front Splitter',  x: 28, y: 80, desc: 'The aggressive front lip. Slices through air and directs it under the car to create downforce.' },
+        { id: 'hood',        name: 'Front Clamshell', x: 32, y: 52, desc: 'The entire front of the McLaren opens in one piece — like a clamshell. Mechanics can reach everything easily.' },
+        { id: 'windshield',  name: 'Windshield',      x: 46, y: 42, desc: 'Wraps around the cockpit. Gives the driver a panoramic view — like sitting inside a glass bubble.' },
+        { id: 'door',        name: 'Dihedral Door',   x: 55, y: 54, desc: 'McLaren doors open upward and outward — called dihedral doors. Makes getting in and out easy even in tight parking.' },
+        { id: 'air_intake',  name: 'Air Intake',      x: 65, y: 50, desc: 'The large scoop behind the door feeds cold air directly to the engine sitting just behind the driver.' },
+        { id: 'front_wheel', name: 'Front Wheel',     x: 18, y: 76, desc: 'Forged aluminum wheel. The 750S front wheels are 20 inches wide.' },
+        { id: 'rear_wheel',  name: 'Rear Wheel',      x: 78, y: 74, desc: 'Rear tires are much wider than the fronts — to handle 740 horsepower without spinning.' },
+        { id: 'active_wing', name: 'Active Rear Wing',x: 82, y: 44, desc: 'Adjusts its angle 100 times every second. In corners it adds grip. During braking it acts as an air brake.' }
       ]
     },
 
     interior: {
       photo: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=900&q=90&fit=crop',
       parts: [
-        { id: 'steering',   name: 'Steering Wheel', x: 36, y: 55, desc: 'Flat-bottomed for more legroom. Buttons control drive modes, launch control, and indicators.' },
-        { id: 'dashboard',  name: 'Dashboard',      x: 55, y: 42, desc: 'Wrapped in Alcantara — a suede-like material that is soft to touch and doesn\'t reflect glare.' },
-        { id: 'speedo',     name: 'Driver Display', x: 34, y: 38, desc: 'All digital screen that tilts toward the driver. Shows speed, gears, power, and lap times.' },
-        { id: 'gear',       name: 'Gear Selector',  x: 50, y: 62, desc: 'A rotary dial on the center console. Twist to select drive, reverse, or neutral.' },
-        { id: 'seat',       name: 'Seat',           x: 22, y: 60, desc: 'Fixed carbon fiber shell with removable cushions. The seat is part of the car structure.' },
-        { id: 'screen',     name: 'Infotainment Screen', x: 60, y: 52, desc: 'Portrait-style touchscreen for navigation, phone, and car settings.' },
-        { id: 'vent',       name: 'Air Vent',       x: 46, y: 34, desc: 'Round vents inspired by jet aircraft. Rotate to direct airflow exactly where you want.' },
-        { id: 'seatbelt',   name: 'Seatbelt',       x: 15, y: 48, desc: 'Standard three-point seatbelt. Safety first, always.' },
-        { id: 'pedals',     name: 'Pedals',         x: 30, y: 80, desc: 'Aluminum alloy pedals. Precisely positioned for heel-and-toe technique.' },
-        { id: 'roof',       name: 'Glass Roof Panel',x: 50, y: 18, desc: 'Optional glass roof. Lets light in and makes the cabin feel more open.' }
+        { id: 'steering',    name: 'Steering Wheel',  x: 36, y: 55, desc: 'Flat bottom for extra legroom. Launch control button starts the 0–60 mph in 2.8 second sprint.' },
+        { id: 'driver_screen',name:'Driver Screen',   x: 33, y: 38, desc: 'Tilts toward the driver automatically. In Track mode it shows lap times and tire grip levels.' },
+        { id: 'gear_dial',   name: 'Gear Dial',       x: 50, y: 62, desc: 'A rotary dial on the center console. Twist forward for Drive, backward for Reverse.' },
+        { id: 'seat',        name: 'Seat',            x: 20, y: 60, desc: 'The seat shell is fixed to the car. The cushions are removable. The whole thing weighs less than 5kg.' },
+        { id: 'infotainment',name: 'Touch Screen',    x: 60, y: 52, desc: 'Portrait-style screen — taller than wide. Used for navigation, phone, and all car settings.' },
+        { id: 'air_vent',    name: 'Air Vent',        x: 46, y: 34, desc: 'Round vents inspired by jet aircraft cockpits. Rotate them to point air exactly where you want.' },
+        { id: 'seatbelt',    name: 'Seatbelt',        x: 14, y: 48, desc: 'Always worn — even at 200 mph. The seatbelt is the most important safety device in any car.' },
+        { id: 'pedals',      name: 'Pedals',          x: 30, y: 80, desc: 'Polished aluminum pedals. Positioned so the driver can press both at once if needed.' }
       ]
     }
   },
@@ -134,39 +119,33 @@ window.CARS = [
     model: 'Z06',
     color: '#0052A5',
 
+    // Photo: 3/4 front angle, likely side or front dominant
     exterior: {
       photo: 'https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=900&q=90&fit=crop',
       parts: [
-        { id: 'hood',       name: 'Hood',           x: 30, y: 36, desc: 'The Z06 hood has a large vent in the center. Lets hot air escape from the engine bay.' },
-        { id: 'headlight',  name: 'Headlight',      x: 14, y: 45, desc: 'Full LED headlights in a four-circle design. The Corvette\'s signature look.' },
-        { id: 'grille',     name: 'Front Grille',   x: 20, y: 56, desc: 'Wide open grille to feed cold air to the radiator and brakes.' },
-        { id: 'fender',     name: 'Front Fender',   x: 22, y: 50, desc: 'Wide flared fenders to fit larger tires. The Z06 is wider than a standard Corvette.' },
-        { id: 'door',       name: 'Door',           x: 48, y: 46, desc: 'Standard hinged door. The Corvette is practical — easy to get in and out.' },
-        { id: 'wheel',      name: 'Front Wheel',    x: 20, y: 72, desc: '20-inch front wheels with a special pattern to help cool the massive brakes.' },
-        { id: 'tire',       name: 'Front Tire',     x: 14, y: 78, desc: 'Michelin Pilot Sport 4S. Front tires are 275mm wide.' },
-        { id: 'rear_wheel', name: 'Rear Wheel',     x: 76, y: 73, desc: '21-inch rear wheels. Rear tires are 345mm wide — extremely wide for maximum grip.' },
-        { id: 'spoiler',    name: 'Rear Wing',      x: 80, y: 36, desc: 'Large adjustable rear wing. Can be set to different angles for different tracks.' },
-        { id: 'exhaust',    name: 'Quad Exhausts',  x: 75, y: 68, desc: 'Four exhaust pipes — two on each side. The flat-plane V8 makes a unique high-pitched sound through them.' },
-        { id: 'vent',       name: 'Hood Vent',      x: 32, y: 30, desc: 'Extracts hot air from the engine bay to prevent overheating.' },
-        { id: 'mirror',     name: 'Wing Mirror',    x: 36, y: 40, desc: 'Camera-based mirror system available. A screen replaces the glass.' },
-        { id: 'windshield', name: 'Windshield',     x: 46, y: 30, desc: 'Panoramic windshield for excellent forward visibility.' },
-        { id: 'diffuser',   name: 'Rear Diffuser',  x: 82, y: 74, desc: 'Aggressive carbon fiber diffuser. Works with the wing to create race car levels of downforce.' }
+        { id: 'headlight',   name: 'Headlight',       x: 16, y: 58, desc: 'Four round LED lights in a row — the Corvette\'s signature look since 1963.' },
+        { id: 'front_grille',name: 'Front Grille',    x: 25, y: 70, desc: 'Wide open mouth at the front. Feeds cold air to the radiator behind it.' },
+        { id: 'hood_vent',   name: 'Hood Vent',       x: 34, y: 44, desc: 'The raised section in the middle of the hood. Lets hot air escape from the engine bay.' },
+        { id: 'windshield',  name: 'Windshield',      x: 48, y: 38, desc: 'Panoramic glass that wraps around. The driver has an excellent view of the road.' },
+        { id: 'door',        name: 'Door',            x: 57, y: 52, desc: 'Standard door that opens outward. The Z06 is practical — easy to get in every day.' },
+        { id: 'wide_fender', name: 'Wide Fender',     x: 70, y: 52, desc: 'The Z06 has extra-wide fenders compared to the standard Corvette. More room for bigger tires.' },
+        { id: 'front_wheel', name: 'Front Wheel',     x: 18, y: 74, desc: '20-inch front wheel with a special design to help cool the huge brake discs behind it.' },
+        { id: 'rear_wheel',  name: 'Rear Wheel',      x: 76, y: 74, desc: 'The rear tires are 345mm wide — almost as wide as a hand. Massive grip for 670 horsepower.' },
+        { id: 'rear_wing',   name: 'Rear Wing',       x: 82, y: 40, desc: 'Large adjustable wing. Can be set to different angles — flatter for top speed, steeper for grip.' }
       ]
     },
 
     interior: {
       photo: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=900&q=90&fit=crop',
       parts: [
-        { id: 'steering',   name: 'Steering Wheel', x: 38, y: 55, desc: 'Flat-bottom wheel with a large Z06 logo. Buttons control the performance settings.' },
-        { id: 'dashboard',  name: 'Dashboard',      x: 58, y: 40, desc: 'Driver-focused design. Everything angled toward the driver. Passenger gets their own side.' },
-        { id: 'speedo',     name: 'Driver Display', x: 36, y: 38, desc: '12-inch curved screen. Customizable. Track mode shows lap times, G-forces, and tire temps.' },
-        { id: 'heads_up',   name: 'Head-Up Display',x: 44, y: 26, desc: 'Projects driving information onto the windshield. Driver never needs to look down.' },
-        { id: 'gear',       name: 'Gear Selector',  x: 54, y: 62, desc: 'Flat paddle-style selector. Tap forward for drive, back for reverse.' },
-        { id: 'seat',       name: 'GT2 Seat',       x: 22, y: 60, desc: 'Competition seats with large bolsters. Holds the driver firmly during high-G cornering.' },
-        { id: 'screen',     name: 'Center Screen',  x: 65, y: 50, desc: '12-inch portrait screen for entertainment and car settings.' },
-        { id: 'vent',       name: 'Air Vent',       x: 50, y: 34, desc: 'Square vents match the Corvette\'s angular design language.' },
-        { id: 'seatbelt',   name: 'Seatbelt',       x: 14, y: 50, desc: 'Available in red to match performance trim options.' },
-        { id: 'pedals',     name: 'Pedals',         x: 32, y: 80, desc: 'Aluminum sport pedals. Large and easy to press precisely at high speed.' }
+        { id: 'steering',    name: 'Steering Wheel',  x: 36, y: 55, desc: 'The Z06 logo sits at the center. Buttons control drive modes, performance readouts, and voice commands.' },
+        { id: 'driver_screen',name:'Driver Screen',   x: 34, y: 37, desc: '12-inch curved screen. In Track mode it shows lap times, G-force meter, and tire temperature.' },
+        { id: 'hud',         name: 'Head-Up Display', x: 44, y: 25, desc: 'Projects speed and navigation onto the windshield. The driver\'s eyes stay on the road.' },
+        { id: 'gear_selector',name:'Gear Selector',   x: 53, y: 62, desc: 'Flat paddle-style selector on the center console. Push forward for Drive, pull back for Reverse.' },
+        { id: 'seat',        name: 'GT2 Seat',        x: 20, y: 60, desc: 'Competition-spec seat with high bolsters. Keeps the driver firmly in place during hard cornering.' },
+        { id: 'center_screen',name:'Center Screen',   x: 65, y: 50, desc: '12-inch portrait touchscreen. Entertainment, navigation, and performance settings all here.' },
+        { id: 'air_vent',    name: 'Air Vent',        x: 50, y: 34, desc: 'Square vents match the Corvette\'s sharp, angular design language.' },
+        { id: 'pedals',      name: 'Pedals',          x: 30, y: 80, desc: 'Brushed aluminum sport pedals. Large enough to press accurately even at very high speed.' }
       ]
     }
   }
